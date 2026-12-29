@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type { StaticImageData } from 'next/image'
-import { company, mainPhone } from '@/app/_data/company'
+import { company } from '@/app/_data/company'
 import mainPhoto from '@/app/_images/_photoSlider/main.webp'
 import { getCategory, maxPrice, minPrice, priceLabel, productTitle, productUrl } from './catalog'
 import type { Product } from '@/app/_data/products'
@@ -30,7 +30,7 @@ export function seo({ title, description, path, photo = mainPhoto }: {
   }
 }
 
-export const contactLine = `Тел. ${mainPhone}`
+export const contactLine = `Тел. ${company.phones[0]}`
 
 const sku = (p: Product) =>
   [
@@ -47,7 +47,7 @@ export const productSeo = (p: Product) =>
   seo({
     title: p.slug
       ? `${productTitle(p)}: цена ${priceLabel(p)} — ${company.shortName}`
-      : `${getCategory(p.category)!.title}, ${priceLabel(p)} — ${company.shortName}`,
+      : `${getCategory(p.category)!.title}: цена ${priceLabel(p)} — ${company.shortName}`,
     description: `${productDescription(p)} ${company.shortName}, Сергиев Посад. ${contactLine}`,
     path: productUrl(p),
     photo: p.variants[0].photo,
