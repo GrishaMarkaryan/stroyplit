@@ -3,6 +3,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Плавная прокрутка к группам каталога. Кто отключил анимацию в системе, увидит мгновенный переход */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Липкая шапка не должна закрывать начало страницы при переходах */
 html {
   scroll-padding-top: 66px;

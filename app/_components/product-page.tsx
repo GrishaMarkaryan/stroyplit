@@ -1,32 +1,45 @@
 import type { Product } from "@/app/_data/products"
-import { getCategory, productTitle, productUrl } from "@/app/_lib/catalog"
+import { getRelated, productSpecs, productTitle, productUrl } from "@/app/_lib/catalog"
 import { productLd } from "@/app/_lib/seo"
 import Breadcrumbs from "./breadcrumbs"
+import DeliveryNote from "./delivery-note"
 import JsonLd from "./json-ld"
+import { ProductGrid } from "./product-card"
 import ProductClient from "./product-client"
 
 export default function ProductPage({ product }: { product: Product }) {
-    const category = getCategory(product.category)!
-
     return (
-        <div>
-            <Breadcrumbs items={[
-                { name: 'Каталог', href: '/katalog/' },
-                { name: category.name, href: `/${category.slug}/` },
-                ...(product.slug ? [{ name: product.name, href: productUrl(product) }] : []),
-            ]} />
+        <div className="mx-auto max-w-6xl px-4 py-6 md:py-8 flex flex-col gap-10 md:gap-14">
             <JsonLd data={productLd(product)} />
 
-            <h1 className="flex justify-center items-center text-2xl p-4 md:ml-24 m-2 md:m-7 md:bg-slate-200 rounded-xl w-fit md:w-2/5">
-                {productTitle(product)}
-            </h1>
-
-            <ProductClient product={product} />
-
-            <h2 className="text-3xl m-10">Доставка:</h2>
-            <div className="text-xl m-10">
-                Условия доставки согласовываются индивидуально
+            <div className="flex flex-col gap-5">
+                <Breadcrumbs items={[
+                    { name: 'Каталог', href: '/katalog/' },
+                    { name: product.name, href: productUrl(product) },
+                ]} />
+                <h1 className="text-[28px] md:text-[40px] font-semibold leading-tight"> {productTitle(product)} </h1>
+                <ProductClient product={product}>
+                    <section>
+                        <h2 className="text-2xl md:text-3xl font-semibold mb-4"> Характеристики </h2>
+                        <dl className="rounded-lg border border-slate-200 bg-white px-4">
+                            {productSpecs(product).map(([name, value]) => (
+                                <div key={name} className="flex justify-between gap-4 py-3 border-b border-slate-200 last:border-0">
+                                    <dt className="text-slate-600"> {name} </dt>
+                                    <dd className="text-right font-medium"> {value} </dd>
+                                </div>
+                            ))}
+                        </dl>
+                        <p className="mt-4"> {product.description} </p>
+                    </section>
+                </ProductClient>
             </div>
+
+            <DeliveryNote />
+
+            <section>
+                <h2 className="text-2xl md:text-3xl font-semibold mb-4"> С этим берут </h2>
+                <ProductGrid products={getRelated(product)} headingLevel="h3" />
+            </section>
         </div>
     )
 }

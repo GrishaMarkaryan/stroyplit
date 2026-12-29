@@ -31,7 +31,7 @@ export default function OurContacts() {
                     </div>
                 </div>            </div>
             <div className="relative overflow-hidden">
-                <iframe title="Стройплит на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?from=mapframe&ll=38.171689%2C56.369337&mode=search&oid=47859331974&ol=biz&source=mapframe&utm_source=mapframe&z=16.67" width="100%" height="400"></iframe>
+                <iframe loading="lazy" title="Стройплит на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?from=mapframe&ll=38.171689%2C56.369337&mode=search&oid=47859331974&ol=biz&source=mapframe&utm_source=mapframe&z=16.67" width="100%" height="400"></iframe>
             </div>
         </div>
     )

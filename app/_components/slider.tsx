@@ -97,7 +97,7 @@ export default function SliderImages() {
                 {images.map(({ photo, alt }, index) => {
                     return (
                         <div key={index} onClick={() => openModal(photo)} className="">
-                            <Image src={photo} alt={alt} height={800} className="p-5 cursor-pointer" />
+                            <Image src={photo} alt={alt} sizes="(max-width: 767px) 266px, 33vw" height={800} className="p-5 cursor-pointer" />
 
                         </div>
                     )

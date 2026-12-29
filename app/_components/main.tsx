@@ -15,11 +15,13 @@ export default function Main() {
                     src={mainBgImage}
                     alt="Подъездная дорога к дому, вымощенная серой тротуарной плиткой"
                     fill
+                preload
+                sizes="(max-width: 767px) 266px, 100vw"
                     className="w-full object-cover absolute z-0" />
                 <h1 className="text-white px-[10%] text-[30px] md:text-[45px] lg:text-[50px] bg-gray-600 bg-opacity-50 absolute z-5 uppercase"> Тротуарная плитка, бордюры и блоки от производителя в г. Сергиев Посад </h1>
             </div>
 
-            <Production title="Категории продукции" headingLevel="h2" />
+            <Production />
 
             <div className="flex flex-col md:flex-row justify-center gap-3 md:gap-10 text-xl md:text-2xl md:p-10 mb-10">
                 <div className="flex flex-col justify-center items-center">
