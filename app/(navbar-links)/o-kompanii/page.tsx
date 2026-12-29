@@ -1,5 +1,12 @@
-'use client'
 import SliderImages from "@/app/_components/slider"
+import { company } from "@/app/_data/company"
+import { contactLine, seo } from "@/app/_lib/seo"
+
+export const metadata = seo({
+    title: `О компании ${company.shortName}: производство плитки, бордюров и блоков`,
+    description: `Производство тротуарной плитки, бордюров и строительных блоков в Сергиевом Посаде, работаем с 2005 года. ${contactLine}`,
+    path: '/o-kompanii/',
+})
 
 export default function AboutUs() {
     return (
@@ -9,7 +16,7 @@ export default function AboutUs() {
 
             </div>
             <div className="px-[10%] ">
-                <div className="py-10 text-4xl"> О компании </div>
+                <h1 className="py-10 text-4xl"> О компании </h1>
                 <div className="flex flex-col pb-10 text-xl gap-4">
                     <div>
                         Компания «Стройплит» предлагает купить тротуарную плитку, бордюры, строительные блоки для облицовки дорог и троп, возведения стен, а также облагораживания Вашего участка.

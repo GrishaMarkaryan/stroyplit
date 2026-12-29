@@ -4,11 +4,13 @@ import "./globals.css";
 import Header from "./_components/header";
 import Footer from "./_components/footer";
 import Analytics from "./_components/analytics";
-
+import JsonLd from "./_components/json-ld";
+import { company } from "./_data/company";
+import { organizationLd } from "./_lib/seo";
 
 export const metadata: Metadata = {
-  title: "СТРОЙПЛИТ",
-  description: "Тротуарная плитка, бордюры, строительные блоки, цемент",
+  metadataBase: new URL(company.site),
+  title: company.shortName,
 };
 
 export default function RootLayout({
@@ -20,9 +22,10 @@ export default function RootLayout({
     <html lang="ru">
       <body className="bg-gray-100">
         <Header />
-        <div > {children} </div>
+        <main>{children}</main>
         <Footer />
         <Analytics />
+        <JsonLd data={organizationLd} />
       </body>
     </html>
   );

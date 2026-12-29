@@ -80,16 +80,24 @@ export default function SliderImages() {
     };
 
     const images = [
-        bochkeq, poezd, photo1, photo2, photo3, photo4, photo5, photo6, photo7
+        { photo: bochkeq, alt: 'Цементные силосы' },
+        { photo: poezd, alt: 'Железнодорожный вагон-хоппер' },
+        { photo: photo1, alt: 'Серые бордюры на поддонах' },
+        { photo: photo2, alt: 'Поддоны с серыми бордюрами на складе' },
+        { photo: photo3, alt: 'Коричневые бордюры на поддонах' },
+        { photo: photo4, alt: 'Красная тротуарная плитка «Кирпичик» на поддонах' },
+        { photo: photo5, alt: 'Серые бордюры, сложенные на поддонах' },
+        { photo: photo6, alt: 'Серая тротуарная плитка «Квадрат» на поддоне' },
+        { photo: photo7, alt: 'Красная тротуарная плитка «Квадрат» на поддоне' },
     ];
 
     return (
         <div>
             <Slider {...settings} className="px-0 md:px-5 mx-3 md:mx-5">
-                {images.map((image, index) => {
+                {images.map(({ photo, alt }, index) => {
                     return (
-                        <div key={index} onClick={() => openModal(image)} className="">
-                            <Image src={image} alt={`photo${index}`} height={800} className="p-5 cursor-pointer" />
+                        <div key={index} onClick={() => openModal(photo)} className="">
+                            <Image src={photo} alt={alt} height={800} className="p-5 cursor-pointer" />
 
                         </div>
                     )
@@ -107,7 +115,7 @@ export default function SliderImages() {
                 <div className="relative mt-[120px] mb-[30px]">
                     <button onClick={closeModal} className="absolute top-0 right-0 m-4 text-white text-5xl">×</button>
                     {selectedImage && (
-                        <Image src={selectedImage} height={500} alt="Selected" className="max-w-full max-h-full" />
+                        <Image src={selectedImage} height={500} alt="Увеличенное фото" className="max-w-full max-h-full" />
                     )}
                 </div>
             </Modal>

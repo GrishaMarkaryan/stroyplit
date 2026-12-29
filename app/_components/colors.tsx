@@ -1,25 +1,26 @@
-'use client'
-import React, { Dispatch, SetStateAction } from 'react'
 import { FaCircle } from "react-icons/fa";
+import type { Color, Variant } from "@/app/_data/products"
 
-export default function Colors({ setColor, productId, productGroup }:
-    {
-        setColor: Dispatch<SetStateAction<string>>;
-        productId: string;
-        productGroup: string;
-    }
-) {
+const cssColor: Record<Color, string> = { 'серый': 'gray', 'красный': 'red', 'коричневый': 'brown' }
+
+export default function Colors({ variants, selected, onSelect }: {
+    variants: Variant[];
+    selected: Variant;
+    onSelect: (variant: Variant) => void;
+}) {
     return (
-        <div>
-            {(productId === 'bordyur_dorozhny' || productGroup === 'bloki') ?
-                <FaCircle color="gray" size={35} className="cursor-pointer" onClick={() => setColor('серый')} />
-                :
-                <div className="flex gap-3 mt-3">
-                    <FaCircle color="gray" size={35} className="cursor-pointer" onClick={() => setColor('серый')} />
-                    <FaCircle color="red" size={35} className="cursor-pointer" onClick={() => setColor('красный')} />
-                    <FaCircle color="brown" size={35} className="cursor-pointer" onClick={() => setColor('коричневый')} />
-                </div>
-            }
+        <div className="flex gap-3 mt-3">
+            {variants.map((variant) => variant.color && (
+                <button
+                    key={variant.color}
+                    type="button"
+                    aria-label={`Цвет: ${variant.color}`}
+                    aria-pressed={variant === selected}
+                    onClick={() => onSelect(variant)}
+                >
+                    <FaCircle color={cssColor[variant.color]} size={35} aria-hidden />
+                </button>
+            ))}
         </div>
     )
 }

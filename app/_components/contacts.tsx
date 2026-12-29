@@ -8,7 +8,8 @@ export default function Contacts() {
             <div className="hidden xl:flex items-center gap-2 text-sm">
                 <div>
                     <div className="flex font-semibold"> {company.city} </div>
-                    <div> {company.street} </div>
+                    <div className="whitespace-nowrap"> {company.settlement} </div>
+                    <div className="whitespace-nowrap"> {company.street} </div>
                 </div>
             </div>
 

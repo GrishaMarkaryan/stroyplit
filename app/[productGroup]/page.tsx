@@ -1,47 +1,41 @@
-import { StaticImageData } from "next/image"
-import { allProducts } from "./all-products"
 import CategoryWraper from "../_components/category-wraper"
+import ProductPage from "../_components/product-page"
+import { categories } from "../_data/products"
+import { company } from "../_data/company"
+import { categoryPriceLabel, getCategory, getProducts } from "../_lib/catalog"
+import { contactLine, productSeo, seo } from "../_lib/seo"
 
-export type Products = {
-    name: string,
-    photo: StaticImageData,
-    price: number,
+type Props = { params: Promise<{ productGroup: string }> }
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return categories.map(({ slug }) => ({ productGroup: slug }))
 }
 
-export async function generateStaticParams() {
-  // Здесь предполагаем, что ключи объекта allProducts — это группы товаров
-  return Object.keys(allProducts).map((key) => ({
-    productGroup: key,
-  }));
+// Товар без собственного адреса открывается прямо на странице категории (цемент)
+const ownProduct = (slug: string) => getProducts(slug).find((p) => !p.slug)
+
+export async function generateMetadata({ params }: Props) {
+  const { productGroup } = await params
+  const product = ownProduct(productGroup)
+  if (product) return productSeo(product)
+
+  const category = getCategory(productGroup)!
+  const price = categoryPriceLabel(productGroup)
+  return seo({
+    title: `${category.title} ${price} — ${company.shortName}`,
+    description: `${category.description} Цены ${price}. ${contactLine}`,
+    path: `/${category.slug}/`,
+    photo: category.photo,
+  })
 }
 
-export default async function ProductGroup({ params }: {
-    params: Promise<{
-        productGroup: string,
-        productId: string,
-    }>
-}) {
-    const resolvedParams = await params
+export default async function ProductGroup({ params }: Props) {
+  const { productGroup } = await params
+  const product = ownProduct(productGroup)
 
-    const defineCategory = (input: string) => {
-        switch (input) {
-            case 'bruschatka':
-                return 'БРУСЧАТКА';
-            case 'plitka':
-                return 'ТРОТУАРНАЯ ПЛИТКА';
-            case 'bordyur':
-                return 'БОРДЮРЫ';
-            case 'bloki':
-                return 'БЛОКИ';
-            case 'cement':
-                return 'ЦЕМЕНТ';
-            default:
-                return ''
-        }
-    }
-
-    const productGroupArray = allProducts[resolvedParams.productGroup] || []
-    return (
-        <CategoryWraper category={defineCategory(resolvedParams.productGroup)} arr={productGroupArray} params={resolvedParams} />
-    )
+  return product
+    ? <ProductPage product={product} />
+    : <CategoryWraper category={getCategory(productGroup)!} products={getProducts(productGroup)} />
 }

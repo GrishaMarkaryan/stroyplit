@@ -5,14 +5,16 @@ import PhoneList from "./phone-list";
 
 export default function Footer() {
     return (
-        <div className="flex flex-col w-full text-lg items-center bg-slate-200 h-fit py-6">
+        <footer className="flex flex-col w-full text-lg items-center bg-slate-200 h-fit py-6">
             <div className="flex flex-col md:flex-row  gap-7 md:gap-28 items-start md:items-center">
 
                 <div className="flex items-center gap-2">
                     <MdLocationOn size={33} />
                     <div>
                         <div className="flex font-semibold"> {company.city} </div>
+                        <div className="text-lg"> {company.settlement} </div>
                         <div className="text-lg"> {company.street} </div>
+                        <div className="text-lg"> {company.hours} </div>
                     </div>
                 </div>
 
@@ -28,6 +30,6 @@ export default function Footer() {
             </div>
             <div className="font-bold text-xl p-3 mt-4"> {company.name} </div>
 
-        </div>
+        </footer>
     )
 }
