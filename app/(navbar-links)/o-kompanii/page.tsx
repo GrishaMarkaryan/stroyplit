@@ -1,4 +1,4 @@
-import SliderImages from "@/app/_components/slider"
+import Slider from "@/app/_components/slider"
 import { company } from "@/app/_data/company"
 import { contactLine, seo } from "@/app/_lib/seo"
 
@@ -11,9 +11,8 @@ export const metadata = seo({
 export default function AboutUs() {
     return (
         <div className="w-full my-[15px] md:my-[70px]">
-            <div className="bg-gray-300 px-[10%] ">
-                <SliderImages />
-
+            <div className="py-2 overflow-hidden">
+                <Slider />
             </div>
             <div className="px-[10%] ">
                 <h1 className="py-10 text-4xl"> О компании </h1>

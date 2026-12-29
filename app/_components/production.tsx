@@ -1,23 +1,29 @@
 import { categories } from '@/app/_data/products'
-import { categoryUrl } from '@/app/_lib/catalog'
+import { categoryPriceLabel } from '@/app/_lib/catalog'
 import Image from "next/image"
-import Link from "next/link"
+import CatalogGroups from "./catalog-groups"
 
 export default function Production() {
     return (
-        <div className="flex flex-col w-full mb-20">
-            <div>
-                <h2 className="flex justify-center p-4 mt-4 text-2xl xl:text-3xl font-medium"> Категории продукции </h2>
-                <div className="flex flex-col md:grid md:grid-cols-2 gap-8  xl:gap-12 mx-[20px] xl:mx-[30px] 2xl:mx-[80px] my-7 ">
-                    {categories.map(({ slug, name, photo }) => (
-                        <Link href={categoryUrl(slug)} key={slug}>
-                            <div className="flex flex-col xl:flex-row cursor-pointer h-[300px] xl:gap-10 relative hover:scale-105 duration-300 rounded-[50px] bg-stone-200">
-                                <div className="px-[60px]  pt-[30px] xl:pt-[60px] rounded-lg text-2xl 2xl:text-3xl w-[50px] z-5 uppercase"> {name} </div>
-                                <Image src={photo} alt="" sizes="(max-width: 1279px) 210px, 300px" style={{ objectFit: 'contain' }} className=" z-0 rounded-xl h-[210px] xl:h-[300px]" />
-                            </div>
-                        </Link>
-                    ))}
-                </div>
+        <div className="flex flex-col w-full mb-16 md:mb-20">
+            <h2 className="flex justify-center p-4 mt-4 text-2xl xl:text-3xl font-medium"> Категории продукции </h2>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-6xl mx-auto px-4 md:my-3">
+                {categories.map(({ slug, name, photo }) => (
+                    <a
+                        key={slug}
+                        href={`#${slug}`}
+                        className="flex flex-col justify-between md:hover:scale-105 duration-300 rounded-3xl bg-stone-200 p-4 md:p-5"
+                    >
+                        <div>
+                            <div className="text-[clamp(14px,4.1vw,16px)] md:text-xl uppercase"> {name} </div>
+                            <div className="md:text-lg text-blue-700"> {categoryPriceLabel(slug)} </div>
+                        </div>
+                        <Image src={photo} alt="" sizes="210px" className="object-contain w-full h-[100px] md:h-[140px] mt-2" />
+                    </a>
+                ))}
+            </div>
+            <div className="w-full max-w-6xl mx-auto px-4 mt-10 md:mt-14">
+                <CatalogGroups />
             </div>
         </div>
     )

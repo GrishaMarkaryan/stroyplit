@@ -1,7 +1,6 @@
-import { ProductGrid } from "@/app/_components/product-card"
+import CatalogGroups from "@/app/_components/catalog-groups"
 import { company } from "@/app/_data/company"
 import { categories } from "@/app/_data/products"
-import { getProducts } from "@/app/_lib/catalog"
 import { contactLine, seo } from "@/app/_lib/seo"
 
 export const metadata = seo({
@@ -21,13 +20,7 @@ export default function Katalog() {
                     ))}
                 </nav>
             </div>
-            {categories.map(({ slug, name, description }) => (
-                <section key={slug} id={slug} className="scroll-mt-6">
-                    <h2 className="text-2xl md:text-3xl font-semibold mb-2"> {name} </h2>
-                    <p className="mb-4 max-w-3xl"> {description} </p>
-                    <ProductGrid products={getProducts(slug)} headingLevel="h3" showColors />
-                </section>
-            ))}
+            <CatalogGroups />
         </div>
     )
 }

@@ -20,6 +20,13 @@ export const categoryUrl = (slug: string) => {
   return others.length ? `/katalog/#${slug}` : productUrl(first)
 }
 
+// «от 800 ₽/м²» для группы, «550 ₽/мешок», если товар в ней один
+export const categoryPriceLabel = (slug: string) => {
+  const items = getProducts(slug)
+  const cheapest = items.reduce((a, b) => (minPrice(b) < minPrice(a) ? b : a))
+  return items.length > 1 ? `от ${minPrice(cheapest)} ₽/${cheapest.unit}` : priceLabel(cheapest)
+}
+
 export const productTitle = (p: Product) => (p.size ? `${p.h1} ${p.size} мм` : p.h1)
 
 export const getRelated = (p: Product) =>
