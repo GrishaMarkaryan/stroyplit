@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { categories, products } from './_data/products'
+import { products } from './_data/products'
 import { productUrl } from './_lib/catalog'
 import { absoluteUrl } from './_lib/seo'
 
@@ -9,10 +9,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '/',
     '/katalog/',
-    ...categories.map((c) => `/${c.slug}/`),
     ...products.map(productUrl),
     '/o-kompanii/',
     '/kontakty/',
   ]
-  return [...new Set(paths)].map((path) => ({ url: absoluteUrl(path) }))
+  return paths.map((path) => ({ url: absoluteUrl(path) }))
 }

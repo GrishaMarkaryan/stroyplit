@@ -9,13 +9,13 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
     const all = [{ name: 'Главная', href: '/' }, ...items]
 
     return (
-        <nav aria-label="Навигационная цепочка" className="mx-7 mt-4 md:mx-24 text-sm text-gray-600">
+        <nav aria-label="Навигационная цепочка" className="text-sm text-slate-600">
             <ol className="flex flex-wrap gap-x-2">
                 {all.map(({ name, href }, i) => (
                     <li key={href} className="flex gap-x-2">
                         {i > 0 && <span aria-hidden>/</span>}
                         {i < all.length - 1
-                            ? <Link href={href} className="underline hover:text-black">{name}</Link>
+                            ? <Link href={href} className="underline hover:text-cyan-700">{name}</Link>
                             : <span aria-current="page">{name}</span>}
                     </li>
                 ))}

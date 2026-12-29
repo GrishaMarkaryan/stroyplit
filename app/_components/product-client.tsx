@@ -1,78 +1,88 @@
 'use client'
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import Image from "next/image"
-import { RiWhatsappFill } from "react-icons/ri"
 import { FaPhoneAlt } from "react-icons/fa"
 import type { Product } from "@/app/_data/products"
+import { mainPhone, phoneHref } from "@/app/_data/company"
+import Calculator from "./calculator"
 import Colors from "./colors"
-import { mainPhone, phoneHref, whatsappHref } from "@/app/_data/company"
+import OrderButton from "./order-button"
 
-export default function ProductClient({ product }: { product: Product }) {
-  const [variant, setVariant] = useState(product.variants[0])
-  const { name, unit, size, pallet, piecesPerM2, weightKg, variants } = product
+// children — характеристики, они стоят рядом с калькулятором
+export default function ProductClient({ product, children }: { product: Product; children: ReactNode }) {
+  const { name, unit, variants, extraPhotos = [] } = product
+  const [variant, setVariant] = useState(variants[0])
+  const [photoIndex, setPhotoIndex] = useState(0)
+
+  const photos = [
+    { photo: variant.photo, alt: variant.color ? `${name}, цвет ${variant.color}` : name },
+    ...extraPhotos,
+  ]
+  const current = photos[photoIndex]
 
   return (
-    <div className="flex justify-left flex-wrap gap-16 mx-4 xl:mx-24">
-      <div className="flex flex-col md:items-center md:flex-row mx-5 xl:mx-28 md:p-3 md:w-full relative">
-        <div className="w-fit">
+    <>
+      <div className="grid md:grid-cols-2 gap-6 md:gap-10">
+        <div className="flex flex-col gap-3">
+          {/* 266px, а не ширина экрана: иначе телефон с чётким экраном скачает фото крупнее 800 px */}
           <Image
-            src={variant.photo}
-            alt={variant.color ? `${name}, цвет ${variant.color}` : name}
-            className="border-2 rounded-3xl bg-stone-200"
-            height={350}
-            width={350}
+            src={current.photo}
+            alt={current.alt}
+            preload={photoIndex === 0 && variant === variants[0]}
+            sizes="(max-width: 767px) 266px, 550px"
+            className={`w-full aspect-[4/3] rounded-lg border border-slate-200 bg-white ${photoIndex ? 'object-cover' : 'object-contain'}`}
           />
-        </div>
-
-        <div className="flex flex-col justify-between md:ml-12 gap-3 md:gap-5 py-3 md:py-12">
-          {size && (
-            <div className="flex flex-col gap-3 text-xl">
-              <div> {size} мм</div>
-              <div className="flex flex-col md:flex-row gap-2">
-                <div> <span className="font-semibold">1 поддон - </span>{pallet} {unit},</div>
-                {piecesPerM2 && <div> <span className="font-semibold">1 кв.м -</span> {piecesPerM2} шт,</div>}
-                <div> <span className="font-semibold">1 шт - </span>{weightKg?.toLocaleString('ru-RU')} кг </div>
-              </div>
+          {photos.length > 1 && (
+            <div className="flex gap-3">
+              {photos.map(({ photo, alt }, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`Показать фото: ${alt}`}
+                  aria-pressed={i === photoIndex}
+                  onClick={() => setPhotoIndex(i)}
+                  className={`w-20 h-16 rounded-lg overflow-hidden border-2 bg-slate-100 ${i === photoIndex ? 'border-cyan-700' : 'border-slate-200 hover:border-slate-400'}`}
+                >
+                  <Image src={photo} alt="" sizes="80px" className={`w-full h-full ${i ? 'object-cover' : 'object-contain'}`} />
+                </button>
+              ))}
             </div>
           )}
+        </div>
+
+        <div className="flex flex-col gap-5">
+          <div>
+            <div className="text-3xl md:text-4xl font-semibold text-blue-700">{variant.price} ₽/{unit}</div>
+            <div className="mt-1 text-green-700">В наличии</div>
+          </div>
 
           {variant.color && (
-            <div>
-              <div className="flex items-center gap-5 text-xl">
-                <div className="font-medium">Цвет:</div>
-                <div className="border-2 rounded-3xl w-fit pb-1 px-3 bg-white">
-                  {variant.color}
-                </div>
-              </div>
-              <Colors variants={variants} selected={variant} onSelect={setVariant} />
-            </div>
+            <Colors
+              variants={variants}
+              unit={unit}
+              selected={variant}
+              onSelect={(v) => { setVariant(v); setPhotoIndex(0) }}
+            />
           )}
 
-          <div className="flex items-center gap-3 mt-2 text-xl">
-            <div className="font-medium">ЦЕНА:</div>
-            <div className="text-blue-700">{variant.price} ₽/{unit}</div>
+          <div className="flex flex-col gap-3 md:max-w-sm">
+            <OrderButton className="py-3 md:py-5" />
+            <a
+              href={phoneHref(mainPhone)}
+              className="flex justify-center items-center gap-5 rounded-3xl border-2 border-slate-700 bg-white text-slate-900 px-4 py-3 md:py-5 text-xl font-medium"
+            >
+              Позвонить
+              <FaPhoneAlt size={24} className="my-[5.5px]" aria-hidden />
+            </a>
           </div>
-          <div className="text-xl text-green-700">В наличии</div>
-
-          <a
-            href={whatsappHref}
-            target="_blank"
-            className="flex justify-center items-center gap-5 border-2 rounded-3xl mt-3 px-4 py-3 md:py-5 bg-green-500 text-white"
-          >
-            <div className="text-xl">Заказать</div>
-            <RiWhatsappFill size={35} color="white" />
-          </a>
-
-          <a
-            href={phoneHref(mainPhone)}
-            className="flex justify-center items-center gap-5 border-2 border-slate-700 rounded-3xl px-4 py-3 md:py-5 bg-white text-slate-900"
-          >
-            <div className="text-xl">Позвонить</div>
-            <FaPhoneAlt size={24} className="my-[5.5px]" aria-hidden />
-          </a>
         </div>
       </div>
-    </div>
+
+      <div className="grid md:grid-cols-2 gap-10 mt-5 md:mt-9">
+        {children}
+        <Calculator product={product} price={variant.price} color={variants.length > 1 ? variant.color : undefined} />
+      </div>
+    </>
   )
 }

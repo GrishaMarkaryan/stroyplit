@@ -35,7 +35,7 @@ export const contactLine = `Тел. ${company.phones[0]}`
 const sku = (p: Product) =>
   [
     p.pallet && `На поддоне ${p.pallet} ${p.unit}`,
-    p.weightKg && `вес 1 шт ${p.weightKg.toLocaleString('ru-RU')} кг`,
+    p.size && p.weightKg && `вес 1 шт ${p.weightKg.toLocaleString('ru-RU')} кг`,
   ].filter(Boolean).join(', ')
 
 export function productDescription(p: Product) {
@@ -45,9 +45,9 @@ export function productDescription(p: Product) {
 
 export const productSeo = (p: Product) =>
   seo({
-    title: p.slug
+    title: p.size
       ? `${productTitle(p)}: цена ${priceLabel(p)} — ${company.shortName}`
-      : `${getCategory(p.category)!.title}: цена ${priceLabel(p)} — ${company.shortName}`,
+      : `${productTitle(p)} в Сергиевом Посаде: цена ${priceLabel(p)} — ${company.shortName}`,
     description: `${productDescription(p)} ${company.shortName}, Сергиев Посад. ${contactLine}`,
     path: productUrl(p),
     photo: p.variants[0].photo,
@@ -87,7 +87,7 @@ export function productLd(p: Product) {
     '@type': 'Product',
     name: productTitle(p),
     description: productDescription(p),
-    image: p.variants.map((v) => absoluteUrl(v.photo.src)),
+    image: [...p.variants, ...(p.extraPhotos ?? [])].map(({ photo }) => absoluteUrl(photo.src)),
     category: getCategory(p.category)!.name,
     offers:
       minPrice(p) < maxPrice(p)
