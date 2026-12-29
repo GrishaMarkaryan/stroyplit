@@ -8,9 +8,9 @@ import { TiThMenu } from "react-icons/ti";
 import { useState, useRef, useEffect } from "react";
 
 const links = [
-    { href: '/our-production', name: 'Продукция' },
-    { href: '/about-us', name: 'О компании' },
-    { href: '/our-contacts', name: 'Контакты' },
+    { href: '/katalog/', name: 'Продукция' },
+    { href: '/o-kompanii/', name: 'О компании' },
+    { href: '/kontakty/', name: 'Контакты' },
 ]
 
 export default function Header() {
@@ -56,7 +56,7 @@ export default function Header() {
             <nav
                 id="main-menu"
                 aria-label="Основное меню"
-                className={`${isMenuOpen ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row absolute lg:static top-full inset-x-0 bg-slate-200 shadow-lg lg:shadow-none items-center lg:gap-4 xl:gap-12 text-xl lg:text-base xl:text-xl font-medium pb-4 lg:pb-0`}
+                className={`${isMenuOpen ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row absolute lg:static top-full inset-x-0 bg-slate-200 shadow-lg lg:shadow-none items-center lg:gap-4 xl:gap-6 min-[1400px]:gap-12 text-xl lg:text-base xl:text-xl font-medium pb-4 lg:pb-0`}
             >
                 {links.map(({ href, name }) => (
                     <Link key={href} href={href} onClick={() => setIsMenuOpen(false)} className="w-full lg:w-auto text-center py-3 whitespace-nowrap"> {name} </Link>

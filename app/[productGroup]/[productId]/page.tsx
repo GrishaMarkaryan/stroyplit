@@ -1,31 +1,26 @@
-import { allProducts } from "../all-products"
-import ProductClient, { Product } from "./product-client"
+import ProductPage from "@/app/_components/product-page"
+import { products } from "@/app/_data/products"
+import { productSeo } from "@/app/_lib/seo"
 
-export async function generateStaticParams() {
-  // allProducts — это объект, где ключ = productGroup, а значение = массив товаров
-  return Object.entries(allProducts).flatMap(([groupKey, products]) =>
-    products.map((product) => ({
-      productGroup: groupKey,
-      productId: product.id,
-    }))
-  );
+type Props = { params: Promise<{ productGroup: string; productId: string }> }
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return products
+    .filter((p) => p.slug)
+    .map((p) => ({ productGroup: p.category, productId: p.slug }))
 }
 
-export default async function ProductPage({
-  params,
-}: {
-  params: Promise<{ productGroup: string; productId: string }>
-}) {
+const findProduct = async (params: Props['params']) => {
   const { productGroup, productId } = await params
+  return products.find((p) => p.category === productGroup && p.slug === productId)!
+}
 
-  const groupArray: Product[] = allProducts[productGroup] || []
-  const product = groupArray.find((item) => item.id === productId) || null
+export async function generateMetadata({ params }: Props) {
+  return productSeo(await findProduct(params))
+}
 
-  return (
-    <ProductClient
-      product={product}
-      productGroup={productGroup}
-      productId={productId}
-    />
-  )
+export default async function Page({ params }: Props) {
+  return <ProductPage product={await findProduct(params)} />
 }
