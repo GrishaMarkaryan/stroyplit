@@ -6,6 +6,8 @@
 .pnp.js
 .yarn/install-state.gz
 
+SITE_AUDIT_AND_ROADMAP.md
+
 # testing
 /coverage
 

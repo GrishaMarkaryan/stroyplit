@@ -215,7 +215,7 @@ export const allProducts: AllProducts = {
     bloki: [
         {
             id: 'blok_polnotely',
-            URL: 'bloki/blok_polnotely',
+            URL: '/bloki/blok_polnotely',
             name: 'Блок песко-цементный ПОЛНОТЕЛЫЙ',
             photo: blokPolnotely,
             price: '120 ₽/ШТ',
@@ -234,7 +234,7 @@ export const allProducts: AllProducts = {
         },
         {
             id: 'blok_pustotely',
-            URL: 'bloki/blok_pustotely',
+            URL: '/bloki/blok_pustotely',
             name: 'Блок песко-цементный ПУСТОТЕЛЫЙ',
             photo: blokPustotely,
             price: '110 ₽/ШТ',
@@ -253,7 +253,7 @@ export const allProducts: AllProducts = {
         },
        /* {
             id: 'blok_keramzitny',
-            URL: 'bloki/blok_keramzitny',
+            URL: '/bloki/blok_keramzitny',
             name: 'Блок керамзитный ПУСТОТЕЛЫЙ',
             photo: blokKeramzitny,
             price: '-',
@@ -270,7 +270,7 @@ export const allProducts: AllProducts = {
         },*/
         {
             id: 'blok_peregorodochny',
-            URL: 'bloki/blok_peregorodochny',
+            URL: '/bloki/blok_peregorodochny',
             name: 'Блок песко-цементный ПЕРЕГОРОДОЧНЫЙ',
             photo: blokPeregorodochny,
             price: '50 ₽/ШТ',
@@ -291,7 +291,7 @@ export const allProducts: AllProducts = {
     cement: [
         {
             id: 'cement',
-            URL: 'cement/cement',
+            URL: '/cement/cement',
             name: 'ЦЕМЕНТ М500, 50 кг',
             photo: cementMeshok,
             price: '550 ₽/ШТ',

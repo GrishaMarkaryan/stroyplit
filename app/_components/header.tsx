@@ -7,56 +7,63 @@ import Contacts from "./contacts";
 import { TiThMenu } from "react-icons/ti";
 import { useState, useRef, useEffect } from "react";
 
+const links = [
+    { href: '/our-production', name: 'Продукция' },
+    { href: '/about-us', name: 'О компании' },
+    { href: '/our-contacts', name: 'Контакты' },
+]
+
 export default function Header() {
-
     const [isMenuOpen, setIsMenuOpen] = useState(false)
-
-    const toggleMenu = () => {
-        setIsMenuOpen(!isMenuOpen)
-    }
-
-    const menuIconRef = useRef<HTMLDivElement>(null);
-    const menuListRef = useRef<HTMLDivElement>(null);
+    const headerRef = useRef<HTMLElement>(null)
 
     useEffect(() => {
-        let handler = (e: any) => {
-            if (!menuIconRef.current?.contains(e.target) && !menuListRef.current?.contains(e.target)) {
-                setIsMenuOpen(false);
-            }
+        const onPointerDown = (e: MouseEvent) => {
+            if (!headerRef.current?.contains(e.target as Node)) setIsMenuOpen(false)
         }
-        document.addEventListener('mousedown', handler);
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setIsMenuOpen(false)
+        }
+        document.addEventListener('mousedown', onPointerDown)
+        document.addEventListener('keydown', onKeyDown)
         return () => {
-            document.removeEventListener('mousedown', handler)
+            document.removeEventListener('mousedown', onPointerDown)
+            document.removeEventListener('keydown', onKeyDown)
         }
     }, [])
 
-
     return (
-        <div>
-            <div className="flex flex-col lg:flex-row gap-2 w-screen justify-between items-center bg-slate-200 h-fit lg:h-24 fixed z-50">
+        <header ref={headerRef} className="sticky top-0 z-50 flex w-full h-[66px] lg:h-24 justify-between items-center bg-slate-200">
+            <button
+                type="button"
+                className="lg:hidden flex justify-center items-center w-12 h-12 ml-2"
+                aria-label={isMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
+                aria-expanded={isMenuOpen}
+                aria-controls="main-menu"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+                <TiThMenu size={36} aria-hidden />
+            </button>
 
-                <div className="flex">
-                    <div ref={menuIconRef} className="pt-5 cursor-pointer lg:hidden">
-                        <TiThMenu size={40} onClick={toggleMenu} />
-                    </div>
-                    <Link href={'/'} className="flex ml-4 lg:ml-12 p-3 gap-2 items-center">
-                        <Image src={icon} alt="icon" height={42} />
-                        <div className="flex font-bold text-2xl "> СТРОЙПЛИТ </div>
-                    </Link>
-                </div>
+            <Link href={'/'} onClick={() => setIsMenuOpen(false)} className="flex lg:ml-12 p-3 gap-2 items-center">
+                <Image src={icon} alt="" height={42} />
+                <span className="font-bold text-2xl"> СТРОЙПЛИТ </span>
+            </Link>
 
-                <div
-                    ref={menuListRef}
-                    className={`flex lg:flex ${isMenuOpen ? 'flex-col ' : 'hidden h-0'} gap-2 items-center xl:gap-12 text-xl lg:text-base xl:text-xl font-medium pb-7 lg:pb-0`}
-                >
+            {/* Уравновешивает кнопку меню, чтобы логотип был по центру */}
+            <div className="lg:hidden w-12 mr-2" />
 
-                    <Link href={'/our-production'} onClick={() => setIsMenuOpen(false)}> Продукция </Link>
-                    <Link href={'/about-us'} onClick={() => setIsMenuOpen(false)} > О компании </Link>
-                    <Link href={'/our-contacts'} onClick={() => setIsMenuOpen(false)}> Контакты </Link>
-                </div>
-                <Contacts isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
-            </div>
-            <div className="h-[66px] lg:h-24"></div>
-        </div>
+            <nav
+                id="main-menu"
+                aria-label="Основное меню"
+                className={`${isMenuOpen ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row absolute lg:static top-full inset-x-0 bg-slate-200 shadow-lg lg:shadow-none items-center lg:gap-4 xl:gap-12 text-xl lg:text-base xl:text-xl font-medium pb-4 lg:pb-0`}
+            >
+                {links.map(({ href, name }) => (
+                    <Link key={href} href={href} onClick={() => setIsMenuOpen(false)} className="w-full lg:w-auto text-center py-3 whitespace-nowrap"> {name} </Link>
+                ))}
+            </nav>
+
+            <Contacts />
+        </header>
     )
 }

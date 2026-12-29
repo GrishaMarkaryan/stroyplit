@@ -2,3 +2,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Липкая шапка не должна закрывать начало страницы при переходах */
+html {
+  scroll-padding-top: 66px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 96px;
+  }
+}

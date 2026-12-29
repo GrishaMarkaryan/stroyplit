@@ -3,7 +3,9 @@
 import { useState } from "react"
 import Image, { StaticImageData } from "next/image"
 import { RiWhatsappFill } from "react-icons/ri"
+import { FaPhoneAlt } from "react-icons/fa"
 import Colors from "@/app/_components/colors"
+import { mainPhone, phoneHref, whatsappHref } from "@/app/_data/company"
 
 // ===== Типы =====
 
@@ -102,12 +104,20 @@ export default function ProductClient({
               </div>
 
               <a
-                href="https://wa.me/79036610654"
+                href={whatsappHref}
                 target="_blank"
                 className="flex justify-center items-center gap-5 border-2 rounded-3xl mt-3 px-4 py-3 md:py-5 bg-green-500 text-white"
               >
                 <div className="text-xl">Заказать</div>
                 <RiWhatsappFill size={35} color="white" />
+              </a>
+
+              <a
+                href={phoneHref(mainPhone)}
+                className="flex justify-center items-center gap-5 border-2 border-slate-700 rounded-3xl px-4 py-3 md:py-5 bg-white text-slate-900"
+              >
+                <div className="text-xl">Позвонить</div>
+                <FaPhoneAlt size={24} className="my-[5.5px]" aria-hidden />
               </a>
             </div>
           </div>
