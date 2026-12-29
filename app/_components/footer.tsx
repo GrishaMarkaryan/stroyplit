@@ -1,5 +1,7 @@
 import { FaPhoneAlt } from "react-icons/fa";
 import { MdLocationOn } from "react-icons/md";
+import { company } from "@/app/_data/company";
+import PhoneList from "./phone-list";
 
 export default function Footer() {
     return (
@@ -9,8 +11,8 @@ export default function Footer() {
                 <div className="flex items-center gap-2">
                     <MdLocationOn size={33} />
                     <div>
-                        <div className="flex font-semibold"> г. Сергиев Посад </div>
-                        <div className="text-lg"> Производственная зона, 15/1 </div>
+                        <div className="flex font-semibold"> {company.city} </div>
+                        <div className="text-lg"> {company.street} </div>
                     </div>
                 </div>
 
@@ -20,13 +22,11 @@ export default function Footer() {
                     </div>
                     <div className="flex flex-col ">
                         <div className="font-semibold "> Контактный телефон </div>
-                        <div> +7(496)552-21-80 </div>
-                        <div> +7(903)661-06-54 </div>
-                        <div> +7(906)774-65-55 </div>
+                        <PhoneList className="py-1.5 md:py-0" />
                     </div>
                 </div>
             </div>
-            <div className="font-bold text-xl p-3 mt-4"> ООО &quot;СТРОЙПЛИТ&quot; </div>
+            <div className="font-bold text-xl p-3 mt-4"> {company.name} </div>
 
         </div>
     )

@@ -3,6 +3,7 @@ import "./globals.css";
 
 import Header from "./_components/header";
 import Footer from "./_components/footer";
+import Analytics from "./_components/analytics";
 
 
 export const metadata: Metadata = {
@@ -16,11 +17,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <body className="bg-gray-100">
         <Header />
         <div > {children} </div>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
