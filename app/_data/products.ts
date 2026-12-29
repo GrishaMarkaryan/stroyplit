@@ -35,7 +35,7 @@ export interface Product {
   slug: string
   name: string
   h1: string
-  unit: 'м²' | 'шт'
+  unit: 'м²' | 'шт' | 'мешок'
   size?: string // длина × ширина × высота, мм
   pallet?: number // сколько unit на поддоне
   piecesPerM2?: number
@@ -56,8 +56,8 @@ export const categories: Category[] = [
   {
     slug: 'plitka',
     name: 'Тротуарная плитка',
-    h1: 'Тротуарная плитка в Сергиевом Посаде',
-    title: 'Тротуарная плитка в Сергиевом Посаде',
+    h1: 'Тротуарная плитка и брусчатка в Сергиевом Посаде',
+    title: 'Тротуарная плитка и брусчатка в Сергиевом Посаде',
     description: 'Тротуарная плитка «Кирпичик» и «Квадрат» от производителя: серая, красная, коричневая.',
     photo: plitki,
   },
@@ -72,16 +72,16 @@ export const categories: Category[] = [
   {
     slug: 'bloki',
     name: 'Блоки',
-    h1: 'Пескоцементные блоки от производителя',
-    title: 'Строительные блоки в Сергиевом Посаде',
-    description: 'Пескоцементные блоки от производителя в Сергиевом Посаде: полнотелые, пустотелые, перегородочные.',
+    h1: 'Пескоцементные (пескобетонные) блоки от производителя',
+    title: 'Пескоцементные (пескобетонные) блоки в Сергиевом Посаде',
+    description: 'Строительные пескоцементные блоки от производителя в Сергиевом Посаде: полнотелые, пустотелые, перегородочные.',
     photo: bloki,
   },
   {
     slug: 'cement',
     name: 'Цемент',
     h1: 'Цемент М500, мешок 50 кг',
-    title: 'Цемент М500 в мешках 50 кг в Сергиевом Посаде',
+    title: 'Цемент М500 50 кг в Сергиевом Посаде',
     description: 'Портландцемент М500 в мешках по 50 кг в Сергиевом Посаде.',
     photo: cementMeshki,
   },
@@ -89,7 +89,7 @@ export const categories: Category[] = [
 
 // Сняты с сайта, данные сохранены на случай возврата:
 // плитка «Волна» 245×131×80, серая, 800 ₽/м² (фото bruschatka_volna_*.webp);
-// блок керамзитный пустотелый 390×188×190, без цены (фото blokKeramzitny.webp).
+// блок керамзитный пустотелый 390×190×188, без цены (фото blokKeramzitny.webp).
 export const products: Product[] = [
   {
     category: 'plitka',
@@ -141,8 +141,8 @@ export const products: Product[] = [
   {
     category: 'bordyur',
     slug: 'dorozhnyj',
-    name: 'Дорожный бордюр',
-    h1: 'Бордюр дорожный',
+    name: 'Дорожный бордюр БР 100.30.15',
+    h1: 'Бордюр дорожный БР 100.30.15',
     unit: 'шт',
     size: '1000×300×150',
     pallet: 21,
@@ -155,7 +155,7 @@ export const products: Product[] = [
     name: 'Блок пескоцементный полнотелый',
     h1: 'Блок пескоцементный стеновой полнотелый',
     unit: 'шт',
-    size: '390×188×190',
+    size: '390×190×188',
     pallet: 90,
     weightKg: 27,
     variants: [{ color: 'серый', price: 120, photo: blokPolnotely }],
@@ -166,7 +166,7 @@ export const products: Product[] = [
     name: 'Блок пескоцементный пустотелый',
     h1: 'Блок пескоцементный стеновой пустотелый',
     unit: 'шт',
-    size: '390×188×190',
+    size: '390×190×188',
     pallet: 90,
     weightKg: 19,
     variants: [{ color: 'серый', price: 110, photo: blokPustotely }],
@@ -188,7 +188,7 @@ export const products: Product[] = [
     slug: '',
     name: 'Цемент М500, 50 кг',
     h1: 'Цемент М500, мешок 50 кг',
-    unit: 'шт',
+    unit: 'мешок',
     variants: [{ price: 550, photo: cementMeshok }],
   },
 ]
