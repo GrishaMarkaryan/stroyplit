@@ -73,6 +73,7 @@ export const organizationLd = {
     addressLocality: company.settlement,
     streetAddress: company.street,
   },
+  geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lon },
 }
 
 export function productLd(p: Product) {

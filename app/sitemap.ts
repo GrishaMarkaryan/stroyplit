@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/',
     '/katalog/',
     ...products.map(productUrl),
+    '/dostavka/',
     '/o-kompanii/',
     '/kontakty/',
   ]

@@ -4,7 +4,7 @@ import PhoneList from "./phone-list";
 
 export default function Contacts() {
     return (
-        <div className="hidden lg:flex lg:flex-row gap-3 xl:gap-16 lg:mr-5">
+        <div className="hidden lg:flex lg:flex-row gap-3 xl:gap-8 min-[1400px]:gap-16 lg:mr-5">
             <div className="hidden xl:flex items-center gap-2 text-sm">
                 <div>
                     <div className="flex font-semibold"> {company.city} </div>
@@ -13,7 +13,7 @@ export default function Contacts() {
                 </div>
             </div>
 
-            <div className="flex flex-row justify-center items-center gap-4 mr-8 xl:mr-16">
+            <div className="flex flex-row justify-center items-center gap-4 mr-8 min-[1400px]:mr-16">
                 <FaPhoneAlt aria-hidden />
                 <div className="flex flex-col text-sm">
                     <div className="font-semibold whitespace-nowrap"> Связаться с нами </div>
