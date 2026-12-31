@@ -1,5 +1,7 @@
+import Link from "next/link"
 import type { Product } from "@/app/_data/products"
 import { getRelated, productSpecs, productTitle, productUrl } from "@/app/_lib/catalog"
+import { articleUrl, getProductArticles } from "@/app/_lib/articles"
 import { productLd } from "@/app/_lib/seo"
 import Breadcrumbs from "./breadcrumbs"
 import DeliveryNote from "./delivery-note"
@@ -8,6 +10,7 @@ import { ProductGrid } from "./product-card"
 import ProductClient from "./product-client"
 
 export default function ProductPage({ product }: { product: Product }) {
+    const articles = getProductArticles(product)
     return (
         <div className="mx-auto max-w-6xl px-4 py-6 md:py-8 flex flex-col gap-10 md:gap-14">
             <JsonLd data={productLd(product)} />
@@ -35,6 +38,17 @@ export default function ProductPage({ product }: { product: Product }) {
             </div>
 
             <DeliveryNote />
+
+            {articles.length > 0 && (
+                <section>
+                    <h2 className="text-2xl md:text-3xl font-semibold mb-4"> Полезные статьи </h2>
+                    <ul className="flex flex-col gap-2">
+                        {articles.map((a) => (
+                            <li key={a.slug}> <Link href={articleUrl(a)} className="text-cyan-700 underline"> {a.title} </Link> </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
 
             <section>
                 <h2 className="text-2xl md:text-3xl font-semibold mb-4"> С этим берут </h2>

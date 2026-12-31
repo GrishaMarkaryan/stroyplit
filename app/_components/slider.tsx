@@ -47,12 +47,10 @@ export default function Slider() {
     const rootRef = useRef<HTMLDivElement>(null)
     const [isVisible, setIsVisible] = useState(false)
     const [wasVisible, setWasVisible] = useState(false) // до слайдера долистали, можно грузить фото
-    const [canAutoplay, setCanAutoplay] = useState(true)
     const [isHeld, setIsHeld] = useState(false) // фото тянут мышью или пальцем либо листают с клавиатуры
     const [openedAt, setOpenedAt] = useState<number | null>(null)
 
     useEffect(() => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setCanAutoplay(false)
         const observer = new IntersectionObserver(([entry]) => {
             setIsVisible(entry.isIntersecting)
             if (entry.isIntersecting) setWasVisible(true)
@@ -62,10 +60,11 @@ export default function Slider() {
     }, [])
 
     useEffect(() => {
-        if (!api || !canAutoplay || isHeld || !isVisible || openedAt !== null) return
+        if (!api || isHeld || !isVisible || openedAt !== null) return
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
         const timer = setTimeout(() => api.scrollNext(), AUTOPLAY_MS)
         return () => clearTimeout(timer)
-    }, [api, index, canAutoplay, isHeld, isVisible, openedAt])
+    }, [api, index, isHeld, isVisible, openedAt])
 
     // Клик после перетаскивания Embla гасит сама
     const onPhotoClick = (i: number) => {

@@ -10,6 +10,7 @@ import { useState, useRef, useEffect } from "react";
 const links = [
     { href: '/katalog/', name: 'Продукция' },
     { href: '/dostavka/', name: 'Доставка' },
+    { href: '/stati/', name: 'Статьи' },
     { href: '/o-kompanii/', name: 'О компании' },
     { href: '/kontakty/', name: 'Контакты' },
 ]
@@ -57,7 +58,7 @@ export default function Header() {
             <nav
                 id="main-menu"
                 aria-label="Основное меню"
-                className={`${isMenuOpen ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row absolute lg:static top-full inset-x-0 bg-slate-200 shadow-lg lg:shadow-none items-center lg:gap-4 xl:gap-5 min-[1400px]:gap-8 min-[1600px]:gap-12 text-xl lg:text-base xl:text-lg min-[1400px]:text-xl font-medium pb-4 lg:pb-0`}
+                className={`${isMenuOpen ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row absolute lg:static top-full inset-x-0 bg-slate-200 shadow-lg lg:shadow-none items-center lg:gap-4 min-[1400px]:gap-5 min-[1600px]:gap-8 min-[1800px]:gap-12 text-xl lg:text-base min-[1400px]:text-lg min-[1600px]:text-xl font-medium pb-4 lg:pb-0`}
             >
                 {links.map(({ href, name }) => (
                     <Link key={href} href={href} onClick={() => setIsMenuOpen(false)} className="w-full lg:w-auto text-center py-3 whitespace-nowrap"> {name} </Link>
