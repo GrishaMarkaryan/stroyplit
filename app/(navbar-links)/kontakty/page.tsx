@@ -1,5 +1,6 @@
 import { company } from "@/app/_data/company"
 import PhoneList from "@/app/_components/phone-list"
+import RouteLink from "@/app/_components/route-link"
 import { contactLine, seo } from "@/app/_lib/seo"
 
 export const metadata = seo({
@@ -20,10 +21,11 @@ export default function OurContacts() {
                             <div className="text-lg"> {company.settlement} </div>
                             <div className="text-lg"> {company.street} </div>
                             <div className="text-lg"> {company.hours} </div>
+                            <RouteLink className="mt-4" />
                         </div>
                     </div>
 
-                    <div className="flex flex-row md:justify-center items-center gap-4 mr-8">
+                    <div className="flex flex-row md:justify-center items-start gap-4 mr-8">
                         <div className="flex flex-col md:text-lg">
                             <div className="font-medium md:font-semibold"> Связаться с нами </div>
                             <PhoneList className="text-green-700 py-1.5 md:py-0" />

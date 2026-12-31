@@ -34,6 +34,10 @@ export const getRelated = (p: Product) =>
 
 export const formatNumber = (n: number) => n.toLocaleString('ru-RU')
 
+// Вес товара на полном поддоне. 0, если данных нет
+export const palletWeightKg = (p: Product) =>
+  (p.pallet ?? 0) * (p.piecesPerM2 ?? 1) * (p.weightKg ?? 0)
+
 export const productSpecs = (p: Product): [string, string][] => {
   const rows: [string, string | undefined | 0][] = [
     ['Марка', p.grade],

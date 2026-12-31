@@ -4,6 +4,7 @@ import { company } from '@/app/_data/company'
 import mainPhoto from '@/app/_images/_photoSlider/main.webp'
 import { getCategory, maxPrice, minPrice, priceLabel, productTitle, productUrl } from './catalog'
 import type { Product } from '@/app/_data/products'
+import { articleUrl, type Article } from './articles'
 
 export const absoluteUrl = (path: string) => new URL(path, company.site).href
 
@@ -12,7 +13,7 @@ export function seo({ title, description, path, photo = mainPhoto }: {
   title: string
   description: string
   path: string
-  photo?: StaticImageData
+  photo?: Pick<StaticImageData, 'src'> & Partial<StaticImageData>
 }): Metadata {
   return {
     title,
@@ -38,7 +39,7 @@ const sku = (p: Product) =>
     p.size && p.weightKg && `вес 1 шт ${p.weightKg.toLocaleString('ru-RU')} кг`,
   ].filter(Boolean).join(', ')
 
-export function productDescription(p: Product) {
+function productDescription(p: Product) {
   const colors = p.variants.length > 1 ? `Цвета: ${p.variants.map((v) => v.color).join(', ')}.` : ''
   return [`${productTitle(p)}, цена ${priceLabel(p)}.`, colors, sku(p) && `${sku(p)}.`].filter(Boolean).join(' ')
 }
@@ -73,6 +74,7 @@ export const organizationLd = {
     addressLocality: company.settlement,
     streetAddress: company.street,
   },
+  geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lon },
 }
 
 export function productLd(p: Product) {
@@ -95,3 +97,16 @@ export function productLd(p: Product) {
         : { '@type': 'Offer', price: minPrice(p), ...common },
   }
 }
+
+export const articleLd = (a: Article) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: a.title,
+  description: a.description,
+  image: absoluteUrl(a.cover),
+  datePublished: a.published,
+  dateModified: a.updated,
+  mainEntityOfPage: absoluteUrl(articleUrl(a)),
+  author: { '@id': organizationId },
+  publisher: { '@id': organizationId },
+})

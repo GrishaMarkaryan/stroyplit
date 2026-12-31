@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Сайт «Стройплит»
 
-## Getting Started
+Сайт [stroyplit24.ru](https://stroyplit24.ru): Next.js, при сборке превращается в готовые HTML-страницы в папке `out`. Нужен Node.js 20.9 или новее.
 
-First, run the development server:
+## Команды
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| Команда | Что делает |
+|---|---|
+| `npm install` | ставит пакеты, нужна после каждого изменения `package.json` |
+| `npm run dev` | запускает сайт на [localhost:3000](http://localhost:3000) |
+| `npm run build` | собирает сайт в папку `out` |
+| `npm run lint` | ищет ошибки в коде |
+| `npm run check-site` | проверяет живой сайт после выкладки |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Где что менять
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Что | Где |
+|---|---|
+| Цены, размеры, вес, цвета, тексты товаров | `app/_data/products.ts` |
+| Телефоны, адрес, часы работы, города доставки, номер Метрики | `app/_data/company.ts` |
+| Фото и подписи слайдера | `app/_data/gallery.ts` |
+| Статьи | `content/stati`, один файл — одна статья |
+| Фото | `app/_images`, формат WebP, имена без повторов |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Уменьшенные копии фото в `public/img` создаются сами перед `dev` и `build`.
 
-## Learn More
+## Как добавить статью
 
-To learn more about Next.js, take a look at the following resources:
+Скопируйте любой файл в `content/stati` под новым именем латиницей: имя станет адресом страницы. Поля в начале файла:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `title`, `seoTitle`, `description` — заголовок на странице, заголовок и описание для поиска;
+- `category`, `products` — раздел и товары, которые показать под статьёй;
+- `cover`, `coverAlt` — фото и его описание;
+- `published`, `updated` — даты вида `2026-12-30`, вторая необязательна;
+- `draft: true` — черновик, виден только при `npm run dev`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Если поле пропущено или товар указан неверно, сборка остановится и напишет причину.
 
-## Deploy on Vercel
+## Как выложить
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Проверить изменения: `npm run lint` и `npm run build`.
+2. Влить `develop` в `main` на GitHub. Timeweb соберёт сайт сам за пару минут.
+3. Запустить `npm run check-site`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Настройки Timeweb, которые нельзя менять
+
+- **SPA Fallback выключен.** Иначе вместо страницы 404 открывается главная.
+- **Сжатие gzip и zstd выключено.** С ним при обновлении страницы виден нечитаемый текст.
+- **Перенаправление** с `www.stroyplit24.ru` на `stroyplit24.ru`, код 301.
+
+Папки `public/plitka`, `public/bloki`, `public/our-contacts` и подобные ведут со старых адресов на новые. Их нельзя удалять: по этим адресам ещё приходят из поиска.

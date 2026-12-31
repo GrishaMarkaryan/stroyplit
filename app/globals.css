@@ -25,3 +25,40 @@ html {
     scroll-padding-top: 96px;
   }
 }
+
+/* Текст статей из content/stati */
+@layer components {
+  .article {
+    @apply flex flex-col gap-4 md:text-lg;
+  }
+  .article h2 {
+    @apply mt-5 text-2xl md:text-3xl font-semibold;
+  }
+  .article h3 {
+    @apply mt-2 text-xl font-semibold;
+  }
+  .article a {
+    @apply text-cyan-700 underline;
+  }
+  .article ul {
+    @apply list-disc pl-6 flex flex-col gap-1.5;
+  }
+  .article ol {
+    @apply list-decimal pl-6 flex flex-col gap-1.5;
+  }
+  .article blockquote {
+    @apply rounded-3xl bg-slate-200 px-5 py-4;
+  }
+  .article .table-scroll {
+    @apply overflow-x-auto;
+  }
+  .article table {
+    @apply w-full bg-white text-sm md:text-base;
+  }
+  .article th {
+    @apply border border-slate-200 px-2 md:px-4 py-2.5 text-left font-medium bg-slate-200;
+  }
+  .article td {
+    @apply border border-slate-200 px-2 md:px-4 py-2.5;
+  }
+}
